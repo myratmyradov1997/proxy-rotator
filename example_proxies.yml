@@ -1,0 +1,42 @@
+# Example proxies configuration
+# Copy this file to proxies.yml and replace with your actual proxy list.
+#
+# Supported proxy types: ss (Shadowsocks), vmess, trojan, vless, etc.
+# Any Clash/Mihomo compatible YAML format works.
+#
+# ⚠️  NEVER commit your real proxies.yml to GitHub!
+
+proxies:
+  - name: "proxy-1"
+    type: ss
+    server: 1.2.3.4
+    port: 8388
+    cipher: aes-256-gcm
+    password: "your-password"
+
+  - name: "proxy-2"
+    type: ss
+    server: 5.6.7.8
+    port: 8388
+    cipher: aes-256-gcm
+    password: "your-password"
+    plugin: v2ray-plugin
+    plugin-opts:
+      mode: websocket
+      host: example.com
+      path: "/path"
+      tls: true
+
+  - name: "proxy-3"
+    type: vmess
+    server: 9.10.11.12
+    port: 443
+    uuid: "your-uuid-here"
+    alterId: 0
+    cipher: auto
+    tls: true
+    network: ws
+    ws-opts:
+      path: "/path"
+      headers:
+        Host: example.com
