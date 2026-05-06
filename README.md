@@ -251,14 +251,16 @@ See `example_proxies.yml` for a full template.
 
 ## Ports
 
-| Port | Purpose | Note |
-|------|---------|------|
-| 7890 | Main ClashX VPN | **Do not touch** |
-| 9090 | Main ClashX API | **Do not touch** |
-| **17890** | Proxy Rotator HTTP proxy | Configurable |
-| **19090** | Proxy Rotator API | Configurable |
+| Port | Purpose |
+|------|---------|
+| **17890** | Proxy Rotator HTTP proxy |
+| **19090** | Proxy Rotator API |
 
-The rotator runs in parallel with your main VPN and does not interfere with it.
+These defaults are chosen to avoid conflicts with common VPN clients (e.g., ClashX). You can change them via constructor arguments:
+
+```python
+r = ProxyRotator("proxies.yml", proxy_port=18890, api_port=19190)
+```
 
 ---
 
